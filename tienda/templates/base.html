@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Taquería El Toro{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Nunito', Arial, sans-serif;
+            background: #FBF7DC;
+            color: #3B2A20;
+        }
+        h1, h2, h3 {
+            font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
+            letter-spacing: 0.5px;
+        }
+        h2 { color: #8B1A1A; margin-bottom: 8px; }
+        h3 { color: #8B1A1A; margin-bottom: 6px; }
+        header {
+            background: #B22222;
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 4px solid #F7C948;
+        }
+        header h1 {
+            font-size: 24px;
+            color: #F7C948;
+            text-transform: uppercase;
+        }
+        header nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 18px;
+        }
+        header nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        header nav a:hover {
+            color: #F7C948;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(139,26,26,0.12);
+            border-top: 4px solid #F7C948;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            margin: 2px;
+        }
+        .btn-primary { background: #D9730D; }
+        .btn-success { background: #3C8D40; }
+        .btn-danger { background: #C62828; }
+        .btn-warning { background: #F2B531; color: #4a2c00; }
+        .btn-secondary { background: #8D6E63; }
+        .btn:hover { opacity: 0.9; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #E6D9A8;
+        }
+        th {
+            background: #FFF1C2;
+            color: #8B1A1A;
+        }
+        .messages {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+        .messages li {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .messages .success {
+            background: #DDF3D6;
+            color: #1E5E1E;
+        }
+        .messages .error {
+            background: #FAD7D3;
+            color: #8B1A1A;
+        }
+        .messages .warning {
+            background: #FFEFB8;
+            color: #6b4600;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #8a7358;
+            font-size: 13px;
+        }
+        @media (max-width: 700px) {
+            header { padding: 12px 16px; }
+            header h1 { font-size: 20px; }
+            .container { margin: 18px auto; padding: 0 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌮 Taquería El Toro</h1>
+           <nav>
+              <a href="{% url 'inicio' %}">Inicio</a>
+              <a href="{% url 'lista_productos' %}">Productos</a>
+              <a href="{% url 'lista_categorias' %}">Categorías</a>
+              <a href="{% url 'lista_clientes' %}">Clientes</a>
+              {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <span style="color:#F7C948;">👤 {{ user.username }}</span>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger" style="margin-left:10px;">Cerrar sesión</button>
+                </form>
+              {% else %}
+                  <a href="{% url 'login' %}">Iniciar sesión</a>
+              {% endif %}
+            </nav>
+    </header>
+
+    <div class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        Proyecto Integrador - Software que Crece con tu Negocio &copy; {% now "Y" %}
+    </footer>
+</body>
+</html>
